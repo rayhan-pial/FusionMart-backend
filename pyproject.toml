@@ -1,0 +1,20 @@
+[project]
+name = "myproject"
+version = "Python 3.12"
+description = "Default template for PDM package"
+authors = [
+    {name = "Rayhan", email = "pialshek08@gmail.com"},
+]
+dependencies = ["django>=6.0.1", "djangorestframework>=3.16.1", "Pillow>=12.1.0", "django-environ>=0.12.0", "drf-spectacular>=0.29.0", "psycopg2>=2.9.11"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "MIT"}
+
+
+[tool.pdm]
+distribution = false
+
+[dependency-groups]
+dev = [
+    "isort>=7.0.0",
+]
