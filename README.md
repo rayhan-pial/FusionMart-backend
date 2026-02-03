@@ -26,7 +26,7 @@ Before you begin, ensure you have the following installed:
 #### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/rayhan-pial/FusionMart-backend.git
 cd <repository-name>
 cd Ecommerce
 ```
@@ -98,7 +98,7 @@ Docker provides a containerized environment, making deployment consistent across
 #### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/rayhan-pial/FusionMart-backend.git
 cd <repository-name>
 cd Ecommerce
 ```
