@@ -6,16 +6,16 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('product', '0001_initial'),
+        ("product", "0001_initial"),
     ]
 
     operations = [
         migrations.RemoveIndex(
-            model_name='product',
-            name='product_pro_is_acti_b9b130_idx',
+            model_name="product",
+            name="product_pro_is_acti_b9b130_idx",
         ),
         migrations.RemoveIndex(
-            model_name='product',
-            name='product_pro_slug_33a021_idx',
+            model_name="product",
+            name="product_pro_slug_33a021_idx",
         ),
     ]

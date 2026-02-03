@@ -40,9 +40,7 @@ class CategoryViewSet(BaseModelViewSet):
 
     @extend_schema(
         summary="Returns list of categories",
-        description=(
-            "Retrieve a list of categories"
-        ),
+        description=("Retrieve a list of categories"),
         request=None,
         responses={
             HTTP_200_OK: CategorySerializer(many=True),
@@ -127,9 +125,7 @@ class SubCategoryViewSet(BaseModelViewSet):
 
     @extend_schema(
         summary="Returns list of subcategories",
-        description=(
-            "Retrieve a list of subcategories"
-        ),
+        description=("Retrieve a list of subcategories"),
         request=None,
         responses={
             HTTP_200_OK: SubCategorySerializer(many=True),
@@ -214,9 +210,7 @@ class ProductTagViewSet(BaseModelViewSet):
 
     @extend_schema(
         summary="Returns list of product tags",
-        description=(
-            "Retrieve a list of product tags"
-        ),
+        description=("Retrieve a list of product tags"),
         request=None,
         responses={
             HTTP_200_OK: ProductTagSerializer(many=True),
@@ -297,13 +291,13 @@ class ProductViewSet(ModelViewSet):
     permission_classes = (AllowAny,)
     http_method_names = ["post", "get", "patch", "delete"]
     pagination_class = LimitOffsetPagination
-    queryset = Product.objects.select_related("category", "sub_category").prefetch_related("tags", "images")
+    queryset = Product.objects.select_related(
+        "category", "sub_category"
+    ).prefetch_related("tags", "images")
 
     @extend_schema(
         summary="Returns list of products",
-        description=(
-            "Retrieve a list of products"
-        ),
+        description=("Retrieve a list of products"),
         request=None,
         responses={
             HTTP_200_OK: ProductSerializer(many=True),

@@ -1,0 +1,76 @@
+# Python-related files
+*.py[cod]
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.pyo
+
+# Django-related files
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+.DS_Store
+
+# Environment files
+.env
+.env.*
+*.env
+*.venv
+.venv/
+venv/
+ENV/
+env/
+.envrc
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+nosetests.xml
+test_*.xml
+
+# Static and media files
+/static/static_root/
+
+media/
+
+# Django cache and debug tool files
+*.pot
+*.mo
+debug.log
+
+# IDE-specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# macOS-specific files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows-specific files
+Thumbs.db
+ehthumbs.db
+
+
+#pdm
+.pdm-python
+
+azure_setup_script.sh

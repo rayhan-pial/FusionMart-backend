@@ -66,12 +66,14 @@ class BaseModelViewSet(ModelViewSet):
         return Response(serializer.data, status=HTTP_200_OK)
 
     def partial_update(self, request, *args, **kwargs):
-        """ Handle partial update of an object instance."""
+        """Handle partial update of an object instance."""
 
         # Retrieve the object instance to be updated
         object_to_patch = self.get_object()
 
-        serializer = self.get_serializer(object_to_patch, data=request.data, partial=True)
+        serializer = self.get_serializer(
+            object_to_patch, data=request.data, partial=True
+        )
         serializer.is_valid(raise_exception=True)  # Raise an error if data is invalid
         serializer.save()
 

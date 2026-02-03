@@ -39,7 +39,7 @@ class ProductSerializer(ModelSerializer):
     images = ProductImageSerializer(many=True, read_only=True)
     category = CategorySerializer(read_only=True)
     sub_category = SubCategorySerializer(read_only=True)
-    tags = ProductTagSerializer(many=True,read_only=True)
+    tags = ProductTagSerializer(many=True, read_only=True)
 
     category_id = PrimaryKeyRelatedField(
         queryset=Category.objects.all(), source="category", write_only=True
@@ -58,8 +58,6 @@ class ProductSerializer(ModelSerializer):
         write_only=True,
         required=False,
     )
-
-
 
     class Meta:
         model = Product

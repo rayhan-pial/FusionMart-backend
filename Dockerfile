@@ -1,56 +1,37 @@
-# Stage 1: Build dependencies
-FROM python:3.12-slim AS builder
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libpq-dev \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN pip install --upgrade pip setuptools wheel
-RUN pip install "pdm>=2.22.4"
-
-WORKDIR /app
-
-COPY pyproject.toml pdm.lock /app/
-
-ENV PDM_VENV_IN_PROJECT=1
-
-RUN pdm install --prod --no-editable
-
-# Stage 2: Runtime
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PDM_CHECK_UPDATE=false
 
-# Only runtime deps (no build tools)
-RUN apt-get update && apt-get install -y \
-    libpq5 \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-# # Copy installed python packages from builder
-# COPY --from=builder /root/.local /root/.local
-# COPY --from=builder /usr/local /usr/local
-
-# ENV PATH="/root/.local/bin:$PATH"
-
+# Set work directory
 WORKDIR /app
 
-# Copy project
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    postgresql-client \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PDM
+RUN pip install --no-cache-dir pdm
+
+# Copy PDM files
+COPY pyproject.toml pdm.lock* /app/
+
+# Install dependencies using PDM
+RUN pdm install --prod --no-lock --no-editable
+
+# Copy project files
 COPY . /app/
 
-COPY --from=builder /app/.venv /app/.venv
-
-ENV PATH="/app/.venv/bin:$PATH"
-
-
+# Expose port 8000
 EXPOSE 8000
 
-# Run Django
-# CMD ["pdm", "run", "python", "manage.py", "runserver", "0.0.0.0:8000"]
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Set working directory (we're already in the right place since Dockerfile is with manage.py)
+WORKDIR /app
+
+# Run migrations and start server
+CMD ["sh", "-c", "pdm run python manage.py migrate && pdm run python manage.py runserver 0.0.0.0:8000"]
